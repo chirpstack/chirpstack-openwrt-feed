@@ -1,18 +1,18 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=chirpstack
-PKG_VERSION:=4.19.1
+PKG_VERSION:=4.20.2
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/chirpstack/chirpstack/tar.gz/v$(PKG_VERSION)?
-PKG_HASH:=583cd9bc9b3c0f7bf8202fba743816ec1fc90b03e6f8cad54eb74d92ac9bd409
+PKG_HASH:=62aa69e7ddbb16dee83edbb8ec2d7169188bd0d4153dc987da5d5fc910045476
 
 PKG_MAINTAINER:=Orne Brocaar <info@brocaar.com>
 PKG_LICENSE:=MIT
 PKG_LICENSE_FILES:=LICENSE
 
-PKG_BUILD_DEPENDS:=rust/host protobuf/host node-yarn/host
+PKG_BUILD_DEPENDS:=rust/host protobuf/host node-pnpm/host
 
 include $(INCLUDE_DIR)/package.mk
 include $(TOPDIR)/feeds/packages/lang/rust/rust-package.mk
@@ -73,9 +73,9 @@ endef
 
 define Build/Compile
 	(cd $(PKG_BUILD_DIR)/ui && \
-		yarn install && \
-		yarn add @chirpstack/chirpstack-api-grpc-web@$(PKG_VERSION) && \
-		yarn build \
+		pnpm install && \
+		pnpm add @chirpstack/chirpstack-api-grpc-web@$(PKG_VERSION) && \
+		pnpm build \
 	)
 	$(call Build/Compile/Cargo,chirpstack,--no-default-features --features sqlite)
 endef
