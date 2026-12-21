@@ -25,6 +25,11 @@ CARGO_VARS += \
 
 RUSTC_LDFLAGS +=-latomic
 
+# librdkafka (always linked, through rdkafka-sys) compiles a unit test that names FE_DIVBYZERO and FE_INVALID, which
+# musl's fenv.h does not define on soft-float MIPS (ramips): with them 0 the test's feclearexcept/fetestexcept take an
+# empty mask. Nothing else in the build uses them.
+TARGET_CFLAGS += -DFE_DIVBYZERO=0 -DFE_INVALID=0
+
 define Package/chirpstack
 	SECTION:=chirpstack
 	CATEGORY:=ChirpStack
